@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.39">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>technical_report</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="technical_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="technical_report_files/libs/quarto-html/quarto.js"></script>
+<script src="technical_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="technical_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="technical_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="technical_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="technical_report_files/libs/quarto-html/quarto-syntax-highlighting-e26003cea8cd680ca0c55a263523d882.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="technical_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="technical_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="technical_report_files/libs/bootstrap/bootstrap-8a79a254b8e706d3c925cde0a310d4f0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="idb-working-papers-metadata-quality-assessment" class="level1">
+<h1>IDB Working Papers — Metadata Quality Assessment</h1>
+<p><strong>Technical Report</strong> <em>Prepared: March 03, 2026</em></p>
+<hr>
+<section id="table-of-contents" class="level2">
+<h2 class="anchored" data-anchor-id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li><a href="#1-executive-summary">Executive Summary</a></li>
+<li><a href="#2-methodology">Methodology</a></li>
+<li><a href="#3-accuracy-framework">Accuracy Framework</a></li>
+<li><a href="#4-key-findings">Key Findings</a></li>
+<li><a href="#5-consistency-analysis">Consistency Analysis</a></li>
+<li><a href="#6-scalability-proposal">Scalability Proposal</a></li>
+<li><a href="#7-conclusions-and-recommendations">Conclusions and Recommendations</a></li>
+</ol>
+<hr>
+</section>
+<section id="executive-summary" class="level2">
+<h2 class="anchored" data-anchor-id="executive-summary">1. Executive Summary</h2>
+<p>This report presents a programmatic evaluation of metadata quality for <strong>150 IDB Working Papers</strong>. The analysis covers two dimensions:</p>
+<ul>
+<li><strong>Semantic Accuracy</strong>: whether assigned taxonomy terms reflect actual document content</li>
+<li><strong>Structural Consistency</strong>: whether metadata fields are complete, correctly formatted, and logically coherent</li>
+</ul>
+<section id="key-numbers-at-a-glance" class="level3">
+<h3 class="anchored" data-anchor-id="key-numbers-at-a-glance">Key Numbers at a Glance</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Papers analyzed</td>
+<td>150</td>
+</tr>
+<tr class="even">
+<td>Mean accuracy score</td>
+<td>0.478</td>
+</tr>
+<tr class="odd">
+<td>Terms flagged for removal</td>
+<td>436 (17.7% of all assigned terms)</td>
+</tr>
+<tr class="even">
+<td>Missing concepts detected</td>
+<td>1095</td>
+</tr>
+<tr class="odd">
+<td>Papers with consistency flags</td>
+<td>45</td>
+</tr>
+<tr class="even">
+<td>Mean composite quality score</td>
+<td>0.468</td>
+</tr>
+<tr class="odd">
+<td>Papers scoring below 0.4 quality</td>
+<td>59 (39.3%)</td>
+</tr>
+</tbody>
+</table>
+<p>The catalog shows <strong>systematic under-tagging</strong> (7.3 missing concepts per paper on average) and <strong>moderate over-tagging</strong> with terms that lack textual support. Structural quality is generally good but keyword formatting is inconsistently applied across the catalog.</p>
+<hr>
+</section>
+</section>
+<section id="methodology" class="level2">
+<h2 class="anchored" data-anchor-id="methodology">2. Methodology</h2>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">2.1 Data Sources</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 46%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Description</th>
+<th>Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>working_papers_metadata.json</code></td>
+<td>Working paper metadata in JSON-LD format</td>
+<td>150 papers</td>
+</tr>
+<tr class="even">
+<td><code>taxonomy_labels.json</code></td>
+<td>IDB taxonomy dictionary (multilingual)</td>
+<td>1,163 entries</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pipeline-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="pipeline-architecture">2.2 Pipeline Architecture</h3>
+<p>The analysis was implemented as a 5-module Python pipeline:</p>
+<pre><code>Module 1: Load &amp; Flatten    → Resolve JSON-LD IDs to readable labels
+Module 2: NLP Analysis      → Semantic scoring + missing term extraction
+Module 3: Consistency Check → Structural validation across 8 check types
+Module 4: Comparative Dataset → Assemble all outputs into final dataset
+Module 5: Technical Report  → This document</code></pre>
+</section>
+<section id="nlp-model-choice" class="level3">
+<h3 class="anchored" data-anchor-id="nlp-model-choice">2.3 NLP Model Choice</h3>
+<p><strong>Model</strong>: <code>paraphrase-multilingual-MiniLM-L12-v2</code> (Sentence Transformers)</p>
+<p>This model was selected over alternatives for the following reasons:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 15%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criterion</th>
+<th>MiniLM (chosen)</th>
+<th>TF-IDF</th>
+<th>spaCy en_core</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multilingual (EN/ES/FR/PT)</td>
+<td>✅ Yes</td>
+<td>❌ No</td>
+<td>❌ No</td>
+</tr>
+<tr class="even">
+<td>Captures semantic meaning</td>
+<td>✅ Yes</td>
+<td>❌ No (lexical only)</td>
+<td>⚠️ Partial</td>
+</tr>
+<tr class="odd">
+<td>Works on short phrases vs long text</td>
+<td>✅ Yes</td>
+<td>⚠️ Degrades</td>
+<td>✅ Yes</td>
+</tr>
+<tr class="even">
+<td>No GPU required</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+</tr>
+<tr class="odd">
+<td>Suitable for 13,000+ doc scaling</td>
+<td>✅ Yes</td>
+<td>✅ Yes</td>
+<td>⚠️ Slower</td>
+</tr>
+</tbody>
+</table>
+<p>IDB documents mix English, Spanish, and Portuguese. A multilingual model is not optional for this corpus — it is a correctness requirement.</p>
+</section>
+<section id="missing-term-extraction" class="level3">
+<h3 class="anchored" data-anchor-id="missing-term-extraction">2.4 Missing Term Extraction</h3>
+<p><strong>Tool</strong>: KeyBERT with Maximal Marginal Relevance (MMR)</p>
+<p>KeyBERT extracts keyphrases by finding n-grams (1–3 words) whose embeddings are most similar to the document embedding. MMR (diversity=0.5) ensures suggestions are semantically diverse rather than near-duplicate variations of the same concept.</p>
+<p>A suggestion is flagged as <strong>missing</strong> if it does not overlap (substring match) with any existing taxonomy term for that paper.</p>
+<hr>
+</section>
+</section>
+<section id="accuracy-framework" class="level2">
+<h2 class="anchored" data-anchor-id="accuracy-framework">3. Accuracy Framework</h2>
+<section id="definition-of-accuracy" class="level3">
+<h3 class="anchored" data-anchor-id="definition-of-accuracy">3.1 Definition of Accuracy</h3>
+<blockquote class="blockquote">
+<p>A taxonomy term is <strong>accurate</strong> if there is sufficient semantic evidence in the document text to support its assignment.</p>
+</blockquote>
+<p>“Sufficient evidence” is operationalized as cosine similarity between: - The sentence embedding of the document (title + description + first ~750 words of text) - The sentence embedding of the taxonomy term</p>
+</section>
+<section id="scoring-thresholds" class="level3">
+<h3 class="anchored" data-anchor-id="scoring-thresholds">3.2 Scoring Thresholds</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 16%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Score Range</th>
+<th>Verdict</th>
+<th>Recommendation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>≥ 0.35</td>
+<td>CORRECT</td>
+<td>KEEP</td>
+<td>Strong semantic alignment with document content</td>
+</tr>
+<tr class="even">
+<td>0.20 – 0.34</td>
+<td>MARGINAL</td>
+<td>REVIEW</td>
+<td>Weak alignment; may be valid but warrants human review</td>
+</tr>
+<tr class="odd">
+<td>&lt; 0.20</td>
+<td>INCORRECT</td>
+<td>REMOVE</td>
+<td>No meaningful semantic support found in text</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="threshold-justification" class="level3">
+<h3 class="anchored" data-anchor-id="threshold-justification">3.3 Threshold Justification</h3>
+<p>Thresholds were calibrated empirically against the two sample papers available prior to full dataset processing. Cosine similarity scores in sentence embedding space do not follow the same intuitive scale as percentage similarity — a score of 0.35 represents strong topical alignment, not “35% similar”. These values are stored as named constants in the codebase and can be adjusted to recalibrate the framework.</p>
+</section>
+<section id="composite-quality-score" class="level3">
+<h3 class="anchored" data-anchor-id="composite-quality-score">3.4 Composite Quality Score</h3>
+<p>A single composite score per paper is computed as:</p>
+<pre><code>quality_score = accuracy_score − (error_count × 0.05) − (warning_count × 0.02)
+quality_score = max(0, quality_score)</code></pre>
+<p>Where <code>accuracy_score</code> = proportion of CORRECT terms among all evaluated terms. Consistency errors are penalized more than warnings because they represent actual data problems rather than recommendations.</p>
+<hr>
+</section>
+</section>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">4. Key Findings</h2>
+<section id="accuracy-distribution" class="level3">
+<h3 class="anchored" data-anchor-id="accuracy-distribution">4.1 Accuracy Distribution</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean accuracy score</td>
+<td>0.478</td>
+</tr>
+<tr class="even">
+<td>Median accuracy score</td>
+<td>0.488</td>
+</tr>
+<tr class="odd">
+<td>Min accuracy score</td>
+<td>0.091</td>
+</tr>
+<tr class="even">
+<td>Max accuracy score</td>
+<td>1.000</td>
+</tr>
+<tr class="odd">
+<td>Papers with accuracy ≥ 0.35</td>
+<td>107 / 150</td>
+</tr>
+<tr class="even">
+<td>Papers with accuracy &lt; 0.20</td>
+<td>11 / 150</td>
+</tr>
+</tbody>
+</table>
+<p>The mean accuracy of <strong>0.478</strong> indicates that on average, less than half of assigned terms have strong semantic support in the document text. This is a significant finding: the catalog’s taxonomy assignments are only partially aligned with actual content.</p>
+</section>
+<section id="term-recommendations-across-catalog" class="level3">
+<h3 class="anchored" data-anchor-id="term-recommendations-across-catalog">4.2 Term Recommendations Across Catalog</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Recommendation</th>
+<th>Count</th>
+<th>% of All Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>KEEP (score ≥ 0.35)</td>
+<td>1147</td>
+<td>46.5%</td>
+</tr>
+<tr class="even">
+<td>REVIEW (score 0.20–0.34)</td>
+<td>883</td>
+<td>35.8%</td>
+</tr>
+<tr class="odd">
+<td>REMOVE (score &lt; 0.20)</td>
+<td>436</td>
+<td>17.7%</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>2466</strong></td>
+<td><strong>100%</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="most-frequently-suggested-missing-terms" class="level3">
+<h3 class="anchored" data-anchor-id="most-frequently-suggested-missing-terms">4.3 Most Frequently Suggested Missing Terms</h3>
+<p>The following concepts appeared most frequently as missing across the catalog, suggesting systemic gaps in the taxonomy application:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Rank</th>
+<th>Suggested Term</th>
+<th>Avg Relevance Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>effects school cellphone</td>
+<td>0.8081</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>extractive sector colombian</td>
+<td>0.7970</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>fiscal perceptions transmission</td>
+<td>0.7807</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>activos reciclables infraestructura</td>
+<td>0.7788</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>effectiveness management training</td>
+<td>0.7762</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>housing ecuador sexism</td>
+<td>0.7721</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>resilience fragility banking</td>
+<td>0.7608</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>adaptation guatemala crops</td>
+<td>0.7570</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>mobile devices child</td>
+<td>0.7530</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>caribbean trade flows</td>
+<td>0.7508</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="papers-requiring-most-attention" class="level3">
+<h3 class="anchored" data-anchor-id="papers-requiring-most-attention">4.4 Papers Requiring Most Attention</h3>
+<p>The following papers have the lowest composite quality scores and should be prioritized for manual metadata review:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 17%">
+<col style="width: 29%">
+<col style="width: 14%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Title</th>
+<th>Accuracy</th>
+<th>Incorrect Terms</th>
+<th>Errors</th>
+<th>Quality Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Combating Vaccine Hesitancy: The Case of HPV Vaccination</td>
+<td>0.091</td>
+<td>7</td>
+<td>0</td>
+<td>0.091</td>
+</tr>
+<tr class="even">
+<td>Globalization and Inequality in Latin America</td>
+<td>0.120</td>
+<td>9</td>
+<td>0</td>
+<td>0.120</td>
+</tr>
+<tr class="odd">
+<td>External Crisis Vulnerability in Latin America and the Caribbean</td>
+<td>0.150</td>
+<td>4</td>
+<td>0</td>
+<td>0.130</td>
+</tr>
+<tr class="even">
+<td>Nudging the Trendsetters: Increasing Second-dose HPV Vaccination in Bo</td>
+<td>0.136</td>
+<td>12</td>
+<td>0</td>
+<td>0.136</td>
+</tr>
+<tr class="odd">
+<td>How Accurately are Household Surveys Measuring the Size and Inequaliti</td>
+<td>0.150</td>
+<td>8</td>
+<td>0</td>
+<td>0.150</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="best-performing-papers" class="level3">
+<h3 class="anchored" data-anchor-id="best-performing-papers">4.5 Best Performing Papers</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 31%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Title</th>
+<th>Accuracy</th>
+<th>Quality Score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Capital Flow Management Measures and Dollarization</td>
+<td>1.000</td>
+<td>1.000</td>
+</tr>
+<tr class="even">
+<td>Fiscal Rules and Public Investment: The Case of Peru, 2000-2019</td>
+<td>0.938</td>
+<td>0.938</td>
+</tr>
+<tr class="odd">
+<td>Vieja infraestructura financia nueva infraestructura: Un modelo de cre</td>
+<td>0.917</td>
+<td>0.897</td>
+</tr>
+<tr class="even">
+<td>Addressing Regulatory Barriers to Trade in Services in Latin America</td>
+<td>0.917</td>
+<td>0.867</td>
+</tr>
+<tr class="odd">
+<td>Following Public Finances: The Mirage of MDBs Countercyclicality</td>
+<td>0.875</td>
+<td>0.855</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="consistency-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="consistency-analysis">5. Consistency Analysis</h2>
+<section id="flag-summary" class="level3">
+<h3 class="anchored" data-anchor-id="flag-summary">5.1 Flag Summary</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 21%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Severity</th>
+<th>Count</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ERROR</td>
+<td>10</td>
+<td>Must fix — missing required data or logical contradiction</td>
+</tr>
+<tr class="even">
+<td>WARNING</td>
+<td>50</td>
+<td>Should fix — missing recommended data or suspicious value</td>
+</tr>
+<tr class="odd">
+<td>INFO</td>
+<td>28</td>
+<td>Nice to fix — minor formatting or style inconsistency</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td><strong>88</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="flags-by-check-type" class="level3">
+<h3 class="anchored" data-anchor-id="flags-by-check-type">5.2 Flags by Check Type</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Flags</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>missing_recommended_field</td>
+<td>46</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>keyword_format</td>
+<td>29</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>date_anomaly</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>missing_required_field</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>topic_count_anomaly</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>page_count_anomaly</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="key-consistency-findings" class="level3">
+<h3 class="anchored" data-anchor-id="key-consistency-findings">5.3 Key Consistency Findings</h3>
+<p><strong>Missing recommended fields (46 flags)</strong> is the dominant issue. Specifically: 20 papers have no keywords and 25 have no spatial coverage. Both fields are critical for discoverability in a public-facing catalog.</p>
+<p><strong>Keyword formatting (29 flags)</strong> reveals a systemic inconsistency: keywords are not standardized in terms of capitalization, length, or separator character. This reduces the effectiveness of keyword-based search across the catalog.</p>
+<p><strong>Date anomalies (6 flags)</strong> were detected, including cases where publication dates appear inconsistent with modification dates. These warrant manual verification.</p>
+<p><strong>Missing required fields (4 flags)</strong> include one paper with no title recorded, which represents a critical gap in the catalog record.</p>
+<hr>
+</section>
+</section>
+<section id="scalability-proposal" class="level2">
+<h2 class="anchored" data-anchor-id="scalability-proposal">6. Scalability Proposal</h2>
+<section id="from-150-to-13000-documents" class="level3">
+<h3 class="anchored" data-anchor-id="from-150-to-13000-documents">6.1 From 150 to 13,000+ Documents</h3>
+<p>The current pipeline is designed for reproducibility and transparency, but requires optimization to scale to the full IDB catalog. The following architecture is proposed:</p>
+<section id="phase-1-batch-processing-immediate-no-infrastructure-change" class="level4">
+<h4 class="anchored" data-anchor-id="phase-1-batch-processing-immediate-no-infrastructure-change">Phase 1 — Batch Processing (immediate, no infrastructure change)</h4>
+<ul>
+<li>Process documents in batches of 500 using <code>SentenceTransformer.encode()</code> with <code>batch_size=32</code></li>
+<li>Estimated processing time for 13,000 docs: ~2 hours on a standard CPU machine</li>
+<li>Store embeddings in a <code>.npy</code> file after first run to avoid recomputation</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Efficient batch embedding with caching</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>cache_path <span class="op">=</span> Path(<span class="st">"data/cache/embeddings.npy"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> cache_path.exists():</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    embeddings <span class="op">=</span> np.load(cache_path)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    embeddings <span class="op">=</span> model.encode(texts, batch_size<span class="op">=</span><span class="dv">32</span>, show_progress_bar<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    np.save(cache_path, embeddings)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="phase-2-vector-database-recommended-for-production" class="level4">
+<h4 class="anchored" data-anchor-id="phase-2-vector-database-recommended-for-production">Phase 2 — Vector Database (recommended for production)</h4>
+<p>Replace the in-memory cosine similarity computation with a vector database (FAISS or ChromaDB). This enables: - Sub-second similarity search across 13,000+ document embeddings - Incremental updates (new documents without re-embedding the full catalog) - Nearest-neighbor search for finding similar papers (bonus capability)</p>
+<pre><code>New document ingested
+        ↓
+Embed with MiniLM
+        ↓
+Insert into FAISS index
+        ↓
+Query: find taxonomy terms with cosine sim &gt; 0.35
+        ↓
+Auto-assign matched terms + flag low-scoring existing terms</code></pre>
+</section>
+<section id="phase-3-automated-metadata-enrichment-pipeline" class="level4">
+<h4 class="anchored" data-anchor-id="phase-3-automated-metadata-enrichment-pipeline">Phase 3 — Automated Metadata Enrichment Pipeline</h4>
+<p>For new publications entering the catalog:</p>
+<pre><code>Document ingested (PDF/text)
+        ↓
+Module 1: Extract and flatten metadata
+        ↓
+Module 2: Embed document + score existing terms
+        ↓
+Auto-assign: terms with score ≥ 0.35 confirmed
+             terms with score 0.20–0.34 → human review queue
+             terms with score &lt; 0.20   → flagged for removal
+        ↓
+KeyBERT: suggest top-5 missing terms → human review queue
+        ↓
+Module 3: Consistency check → auto-flag errors
+        ↓
+Output: enriched metadata record + review queue items</code></pre>
+</section>
+</section>
+<section id="technology-stack-for-production" class="level3">
+<h3 class="anchored" data-anchor-id="technology-stack-for-production">6.2 Technology Stack for Production</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 36%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Technology</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Embedding model</td>
+<td>MiniLM (same)</td>
+<td>Already multilingual, light, proven</td>
+</tr>
+<tr class="even">
+<td>Vector store</td>
+<td>FAISS (CPU) or Pinecone (cloud)</td>
+<td>Scales to millions of vectors</td>
+</tr>
+<tr class="odd">
+<td>Orchestration</td>
+<td>Apache Airflow or Prefect</td>
+<td>Scheduled batch processing</td>
+</tr>
+<tr class="even">
+<td>Storage</td>
+<td>PostgreSQL + S3</td>
+<td>Structured metadata + raw files</td>
+</tr>
+<tr class="odd">
+<td>API layer</td>
+<td>FastAPI</td>
+<td>Expose enrichment as internal service</td>
+</tr>
+<tr class="even">
+<td>Monitoring</td>
+<td>MLflow</td>
+<td>Track model version and threshold drift</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="threshold-maintenance" class="level3">
+<h3 class="anchored" data-anchor-id="threshold-maintenance">6.3 Threshold Maintenance</h3>
+<p>Accuracy thresholds (currently 0.35 / 0.20) should be recalibrated periodically: - After every 1,000 new documents processed - When a new version of the taxonomy is released - Recalibration method: human annotators label 50–100 term-paper pairs as correct/incorrect; thresholds are set to maximize F1 on that labeled set</p>
+<hr>
+</section>
+</section>
+<section id="conclusions-and-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="conclusions-and-recommendations">7. Conclusions and Recommendations</h2>
+<section id="summary-of-findings" class="level3">
+<h3 class="anchored" data-anchor-id="summary-of-findings">7.1 Summary of Findings</h3>
+<ol type="1">
+<li><p><strong>Semantic accuracy is moderate</strong> (mean: 0.478). Nearly 1 in 5 assigned terms (436 total) lacks textual support and should be removed or replaced.</p></li>
+<li><p><strong>Under-tagging is systemic</strong>. The pipeline detected an average of 7.3 missing concepts per paper (1095 total suggestions). The catalog consistently fails to capture important concepts present in the document text.</p></li>
+<li><p><strong>Structural quality is good but not uniform</strong>. 91 of 150 papers are fully clean. The main structural issues are missing keywords/spatial coverage and inconsistent keyword formatting — both addressable through enforcement at ingestion time.</p></li>
+<li><p><strong>59 papers (39.3%) score below 0.4</strong> on the composite quality metric and should be prioritized for manual review.</p></li>
+</ol>
+</section>
+<section id="immediate-actions-manual" class="level3">
+<h3 class="anchored" data-anchor-id="immediate-actions-manual">7.2 Immediate Actions (Manual)</h3>
+<ol type="1">
+<li>Review and update metadata for the 59 papers with quality score &lt; 0.4</li>
+<li>Add missing keywords to the 20 papers where this field is empty</li>
+<li>Add spatial coverage to the 25 papers missing this field</li>
+<li>Investigate the 4 papers with missing required fields (including the untitled paper)</li>
+<li>Standardize keyword formatting: lowercase, semicolon-separated, max 40 characters</li>
+</ol>
+</section>
+<section id="process-improvements-systematic" class="level3">
+<h3 class="anchored" data-anchor-id="process-improvements-systematic">7.3 Process Improvements (Systematic)</h3>
+<ol type="1">
+<li><strong>Enforce required fields at ingestion</strong> — validate title, date, language, authors before a record is accepted into the catalog</li>
+<li><strong>Implement automated scoring</strong> for every new publication using this pipeline</li>
+<li><strong>Set a minimum quality threshold</strong> (suggested: 0.4) below which records enter a review queue before publication</li>
+<li><strong>Standardize keyword guidelines</strong> with a style guide for cataloguers</li>
+</ol>
+<hr>
+<p><em>Report generated programmatically by the IDB Metadata Quality Pipeline.</em> <em>All findings are reproducible by re-running the pipeline from source data.</em></p>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

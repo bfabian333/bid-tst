@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+
+# Model cache (large files, downloads automatically on first run)
+.cache/
+__pycache__/
+*.pyc
+
+# Raw input data (may contain sensitive IDB data)
+data/raw/
+
+# Generated outputs (reproducible from source)
+data/output/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+```
+
+### 4. Share the link
+
+Once pushed, your repo URL will be:
+```
+https://github.com/YOUR_USERNAME/idb-metadata-assessment
